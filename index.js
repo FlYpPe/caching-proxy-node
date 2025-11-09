@@ -12,7 +12,6 @@ program
   .option('-p, --port <number>', 'caching port number', myParseInt, 3000)
   .option('-d, --domain <string>', 'domain of the server');
 program.parse(process.argv);
-console.log(program.opts());
 const { port, domain } = program.opts();
 const proxy = new server(port, domain);
 proxy.start()
